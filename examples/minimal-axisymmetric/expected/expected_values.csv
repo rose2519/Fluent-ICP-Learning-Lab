@@ -1,0 +1,12 @@
+quantity,value,unit,kind,note
+fluid_volume,2.513274e-4,m3,analytical,"pi * R^2 * L, R=0.02 m, L=0.2 m"
+inlet_area,9.424778e-4,m2,analytical,"pi*(0.02^2 - 0.01^2), annular slit 10-20 mm"
+inlet_mass_flow,1.0e-4,kg/s,design,"= 0.1 g/s"
+inlet_velocity_mean,0.0884,m/s,analytical,"mdot/(rho*A), rho=1.2 kg/m3"
+reynolds_inlet,119,-,analytical,"rho*u*Dh/mu, Dh=0.02 m, mu=1.7894e-5 Pa.s"
+volumetric_source,198943.6789,W/m3,analytical,"50 W / V"
+heat_source_total,50.0,W,analytical,"q''' * V"
+outlet_bulk_temperature,796.8,K,analytical,"300 + Q/(mdot*cp), cp=1006.43 J/(kg.K), adiabatic wall"
+outlet_bulk_temperature_double_flow,548.4,K,analytical,"mdot=2e-4 kg/s, adiabatic wall"
+outlet_bulk_temperature_double_power,1293.6,K,analytical,"Q=100 W, mdot=1e-4 kg/s, adiabatic wall"
+baseline_pressure_drop,0.02,Pa,order_of_magnitude,"laminar friction + entrance estimate, do not use as exact target"

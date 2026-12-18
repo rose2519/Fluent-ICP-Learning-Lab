@@ -1,0 +1,10 @@
+; run_500.jou - 固定的教学迭代段（Fluent 2024 R2 TUI，未在全新会话逐条实机复验）
+; 用法：在工作目录读好 case/data 后，File -> Read -> Journal 选择本文件；
+;       或直接在 Console 输入 /file/read-journal run_500.jou
+; 先确认已关闭残留的自动收敛停止条件，否则可能提前结束。
+
+/solve/iterate 500
+/file/write-case-data minimal_after_500.cas.h5
+
+; 只读检查：打印报告定义（名称以你自己建的定义为准，示例为 T_out_bulk）
+/report/definitions/surface-mass-weighted-avg "T_out_bulk" no

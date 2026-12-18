@@ -1,0 +1,46 @@
+# License
+
+Copyright (c) 2026 Fluent-ICP-Learning-Lab contributors
+
+本仓库只对本仓库作者新写的内容授予下列许可。它**不覆盖**任何未收录在本仓库中的旧项目文件、第三方软件、论文、期刊图表、产品手册或他人代码。
+
+## 1. 代码：MIT License
+
+适用范围：`scripts/`、`examples/**/udf/*.c`、`examples/**/journal/*.jou`、`examples/**/*.py` 以及任何明确标注为代码的片段。
+
+```text
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## 2. 文档：CC BY 4.0
+
+适用范围：`docs/`、`README.md`、`CONTRIBUTING.md`、`CHANGELOG.md`、`examples/**/README.md` 等说明文字，以及 `docs/assets/` 中由本仓库脚本生成的示意图。
+
+你可以复制、转载、改编并用于商业用途，但须注明来源（仓库名与链接）并说明是否改动。许可全文：<https://creativecommons.org/licenses/by/4.0/legalcode>
+
+## 3. 不在上述许可内
+
+- 文中引用的论文、图表、Fluent 手册、PyFluent/Fluent MCP、Cantera、Mutation++ 等第三方材料，权利归各自作者；本仓库仅给出引用链接，不再分发。
+- 原科研项目 `ICP-Plasma-Simulation-and-Power-Control-Toolkit` 的源码、算例、数据和报告不在本仓库内，也不因本仓库的许可而被重新授权。
+
+## 4. 无担保
+
+本仓库的教程与脚本按“现状”提供。Fluent 设置随版本、许可证和算例而异；照做前请备份算例，并自行核对本机回读结果。

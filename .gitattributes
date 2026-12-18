@@ -1,0 +1,9 @@
+# Normalize text line endings in the repository to LF; checkout keeps LF everywhere
+* text=auto eol=lf
+*.svg text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.jou text eol=lf

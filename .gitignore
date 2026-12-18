@@ -1,0 +1,41 @@
+# Fluent / UDF 本地产物
+libudf/
+*.dll
+*.lib
+*.exp
+*.obj
+*.pdb
+build/
+
+# Fluent 场与日志（体积大，不提交）
+*.h5
+*.hdf5
+*.msh
+*.msh.gz
+*.cas
+*.dat
+*.trn
+*.out
+
+# 许可证、会话与密钥（绝不提交）
+server-info*
+serverinfo*
+*.lic
+*.key
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+*.bak

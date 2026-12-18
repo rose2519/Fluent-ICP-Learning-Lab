@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="610" viewBox="0 0 900 610" role="img" aria-label="v1.3.0 项目 UDF 数据流">
+<defs><marker id="af" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#334155"/></marker></defs>
+<rect width="900" height="610" fill="#ffffff"/>
+<text x="450.0" y="32" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="19" font-weight="700" fill="#111827">项目 UDF（v1.3.0）数据流：磁矢势 → 焦耳热 → 功率积分 → 电流控制</text>
+<rect x="30" y="60" width="250" height="105" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+<text x="155.0" y="82" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a">① 频域磁矢势 FEM（frozen90）</text>
+<text x="155.0" y="102" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">每 EVERY=8 步触发 DEFINE_ADJUST</text>
+<text x="155.0" y="119" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">UDS0/1 = A 实部/虚部（输运关闭）</text>
+<text x="155.0" y="136" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">A = I_peak · A₁（峰值电流响应）</text>
+<rect x="325" y="60" width="250" height="105" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+<text x="450.0" y="82" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a">② 电导率查表（frozen90）</text>
+<text x="450.0" y="102" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">σ(T) → UDM0 = sigma</text>
+<text x="450.0" y="119" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">10 kPa 空气表，底数固定 1</text>
+<text x="450.0" y="136" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">检查 unit90 ∈ (7.5e-3, 1e5)</text>
+<rect x="620" y="60" width="250" height="105" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+<text x="745.0" y="82" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a">③ 场量回写（UDM）</text>
+<text x="745.0" y="102" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">12–13 ER/EI = Eθ；14–15 JR/JI = Jθ</text>
+<text x="745.0" y="119" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">16–17 BZR/BZI = Bz；18–19 BRR/BRI = Br</text>
+<text x="745.0" y="136" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">8 FRAD、9 FAX = 径向/轴向力密度</text>
+<line x1="280" y1="112" x2="322" y2="112" stroke="#334155" stroke-width="2" marker-end="url(#af)"/>
+<text x="301.0" y="106.0" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#475569">T → σ</text>
+<line x1="575" y1="112" x2="617" y2="112" stroke="#334155" stroke-width="2" marker-end="url(#af)"/>
+<line x1="745" y1="165" x2="745" y2="217" stroke="#334155" stroke-width="2" marker-end="url(#af)"/>
+<text x="745.0" y="185.0" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#475569">每 8 步</text>
+<rect x="30" y="220" width="270" height="110" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+<text x="165.0" y="242" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a">④ 热源松弛（monitor90，每步）</text>
+<text x="165.0" y="262" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">q = ½ σ ω² |A|² → UDM7（JOULE）</text>
+<text x="165.0" y="279" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">松弛 EM_RELAX=0.35、增幅 Q_GROWTH=1.12</text>
+<text x="165.0" y="296" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">实际源项写 UDM20（USED）</text>
+<rect x="325" y="220" width="250" height="110" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+<text x="450.0" y="242" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a">⑤ 功率积分（每步）</text>
+<text x="450.0" y="262" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">P7 = ∫ UDM7 dV；P20 = ∫ UDM20 dV</text>
+<text x="450.0" y="279" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">轴对称为 2π·Σ C_VOLUME</text>
+<text x="450.0" y="296" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">另算 dq_W = ∫|q − q_use| dV</text>
+<rect x="620" y="220" width="250" height="110" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="745.0" y="242" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a">⑥ 电流控制（refresh90，每 8 步）</text>
+<text x="745.0" y="262" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">K = ½ω²∫σ|A₁|²dV；I_peak = √(P90/K)</text>
+<text x="745.0" y="279" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">UDM5=AMPS；恒流可用 icp_hold_current</text>
+<text x="745.0" y="296" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">保护：Tmax、σ、zone、几何范围、单元数</text>
+<line x1="300" y1="275" x2="322" y2="275" stroke="#334155" stroke-width="2" marker-end="url(#af)"/>
+<text x="311.0" y="269.0" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#475569">UDM7/20</text>
+<line x1="575" y1="275" x2="617" y2="275" stroke="#334155" stroke-width="2" marker-end="url(#af)"/>
+<text x="596.0" y="269.0" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#475569">K（W/A²）</text>
+<rect x="30" y="390" width="390" height="150" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+<text x="225.0" y="412" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a">Fluent 侧挂点与监视</text>
+<text x="225.0" y="432" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">DEFINE_SOURCE（9 个）：energy_Joule 读 UDM20，z/r_potential_Vector 读 UDM9/8</text>
+<text x="225.0" y="449" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">DEFINE_ADJUST(my_adjust)：每步 monitor90，每 8 步 refresh90</text>
+<text x="225.0" y="466" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">Report Definition：P7/P20/质量流量/温度；UDF 写 c90.csv</text>
+<text x="225.0" y="483" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">UDS0/1 只存 A 实/虚部，UDS 输运方程在 GUI 关闭</text>
+<rect x="480" y="390" width="390" height="150" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+<text x="675.0" y="412" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a">必须在同一步核对的四个功率口径</text>
+<text x="675.0" y="432" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">① 控制器目标 / 报告 P90（如 30000 W）</text>
+<text x="675.0" y="449" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">② UDM5 电流 × K 计算出的设定</text>
+<text x="675.0" y="466" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">③ 实际热源积分 P20（UDM20 × 体积 × 2π）</text>
+<text x="675.0" y="483" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">④ 独立后处理体积分（同区、同一 data 快照）</text>
+<line x1="165" y1="325" x2="165" y2="387" stroke="#334155" stroke-width="2" marker-end="url(#af)"/>
+<text x="165.0" y="350.0" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#475569">Energy 源</text>
+<line x1="450" y1="275" x2="520" y2="387" stroke="#334155" stroke-width="2" marker-end="url(#af)"/>
+<text x="485.0" y="325.0" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#475569">功率/电流</text>
+<text x="450.0" y="578" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#475569">注：UDM 0–22 完整映射见 docs/udf/02-project-udf-walkthrough.md；图中数字为 v1.3.0 main_udf.c 的行为，非通用要求。</text>
+</svg>
