@@ -1,0 +1,7 @@
+interface:
+  display_name: "ICP 仿真工作台"
+  short_description: "Fluent 2024 R2 轴对称 ICP：只读核验、故障定位与上手导航"
+  default_prompt: "使用 $fluent-icp-workbench 只读核验当前 ICP 算例的功率、能量平衡与保护状态，并给出结论和未验证项。"
+
+policy:
+  allow_implicit_invocation: true

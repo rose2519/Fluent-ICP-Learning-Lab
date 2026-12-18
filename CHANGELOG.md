@@ -2,6 +2,17 @@
 
 格式参考 Keep a Changelog；版本号遵循语义化版本。
 
+## [0.2.0] - 2026-12-19
+
+### 新增
+
+- 首个 Agent Skill：`skills/fluent-icp-workbench/`（`fluent-icp-*` 技能族的通用入口），含 `SKILL.md`、5 篇 references（功率与能量核验、65 张故障卡症状路由、v1.3.0 UDF 与保护笔记、Fluent MCP/PyFluent 连接、学习仓库地图）、3 个离线检查脚本与 1 个核验报告模板。
+- `skills/README.md`：技能命名约定（`fluent-icp-<topic>`）与安装/调用说明。
+
+### 说明
+
+- Skill 内的脚本与规则来自本仓库已有脚本与故障卡，只读优先；未在 Fluent 中新增实机运行。
+
 ## [0.1.0] - 2026-12-19
 
 ### 新增

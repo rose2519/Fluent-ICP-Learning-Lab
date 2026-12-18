@@ -17,6 +17,7 @@
 | 用 Agent / MCP / PyFluent 接管会话 | [配置 Agent 与 MCP](docs/automation/02-fluent-mcp-setup.md) |
 | 看 ICP 参考工况是什么样 | [第 5 课 ICP 参考工况](docs/tutorials/05-icp-reference-case.md) 与 [examples/icp-reference](examples/icp-reference/README.md) |
 | 看懂主 UDF 的数据流 | [项目 UDF 逐函数讲解](docs/udf/02-project-udf-walkthrough.md) |
+| 让 Agent 按固定流程核验算例 / 查坑 | [Agent Skill：ICP 仿真工作台](skills/fluent-icp-workbench/SKILL.md)（[skills/ 说明](skills/README.md)） |
 
 ## 环境
 
@@ -74,7 +75,13 @@ docs/case-evidence.md 公开可说的案例证据表
 docs/references.md   精选引用与阅读理由
 examples/            可公开重建的教学算例、UDF、journal、期望输出
 scripts/             可重复检查脚本与图件生成
+skills/              Agent Skills（首个：fluent-icp-workbench）
 ```
+
+## Agent Skill
+
+- [`skills/fluent-icp-workbench/`](skills/fluent-icp-workbench/SKILL.md)：`fluent-icp-*` 技能族的通用入口。覆盖只读核验（四功率、质量/能量平衡、出口回流、保护状态）、按症状定位 65 张故障卡、UDF 静态审查、Fluent MCP/PyFluent 只读读回与教学导航。默认只读，脚本自带 `check_udf.py`、`units_energy.py`、`energy_balance.py`。
+- 命名约定与安装说明见 [`skills/README.md`](skills/README.md)。后续专项技能沿用 `fluent-icp-<topic>` 前缀（如 `fluent-icp-udf`、`fluent-icp-mcp`）。
 
 ## 许可与边界
 
