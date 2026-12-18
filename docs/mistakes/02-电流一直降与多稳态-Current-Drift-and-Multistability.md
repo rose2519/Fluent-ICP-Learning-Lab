@@ -1,7 +1,7 @@
 # 电流为什么一直降？——电流缓降、收敛尾巴与多稳态（Current Drift & Multistability）
 
 > 适用：30 kW 恒功率闭环 ICP，D3 β 控制律，Fluent 2024 R2。  
-> 相关：[我犯过的错·总表](00-我犯过的错-完整总结-ALL-MISTAKES.md)、[周期性熄火与全场缩放](03-周期性熄火与全场缩放补丁-Periodic-Flameout-and-Field-Scaling.md)、[案例证据表](../案例证据表-case-evidence.md)。
+> 相关：[踩坑全记录·总表](00-踩坑全记录-完整总结-ALL-MISTAKES.md)、[周期性熄火与全场缩放](03-周期性熄火与全场缩放补丁-Periodic-Flameout-and-Field-Scaling.md)、[案例证据表](../案例证据表-case-evidence.md)。
 
 ## 现象
 

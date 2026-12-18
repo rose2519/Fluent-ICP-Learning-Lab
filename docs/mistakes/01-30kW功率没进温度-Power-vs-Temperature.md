@@ -1,7 +1,7 @@
 # 30 kW 功率到了，温度为什么不涨？（Power vs Temperature）
 
 > 适用：2D 轴对称 ICP，Fluent 2024 R2，UDS + UDF 焦耳热耦合。  
-> 相关：[我犯过的错·总表](00-我犯过的错-完整总结-ALL-MISTAKES.md)、[单位、物性与 2π](04-单位物性2π-Units-Properties-2pi.md)、[UDF 编译成功却没生效](05-UDF编译成功却没生效-Compiled-but-not-active.md)。
+> 相关：[踩坑全记录·总表](00-踩坑全记录-完整总结-ALL-MISTAKES.md)、[单位、物性与 2π](04-单位物性2π-Units-Properties-2pi.md)、[UDF 编译成功却没生效](05-UDF编译成功却没生效-Compiled-but-not-active.md)。
 
 ## 先看结论
 

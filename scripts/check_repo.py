@@ -30,7 +30,7 @@ REQUIRED = [
     "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md", "CHANGELOG.md",
     "CITATION.cff", ".gitignore",
     "docs/tutorials/从零开始-2D轴对称ICP仿真-完整教程-StepByStep.md",
-    "docs/mistakes/00-我犯过的错-完整总结-ALL-MISTAKES.md",
+    "docs/mistakes/00-踩坑全记录-完整总结-ALL-MISTAKES.md",
     "docs/mistakes/01-30kW功率没进温度-Power-vs-Temperature.md",
     "docs/mistakes/02-电流一直降与多稳态-Current-Drift-and-Multistability.md",
     "docs/mistakes/03-周期性熄火与全场缩放补丁-Periodic-Flameout-and-Field-Scaling.md",

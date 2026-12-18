@@ -1,7 +1,7 @@
 # 自动化、环境与文件管理踩坑（PyFluent / MCP / Fluent Launcher）
 
 > 适用：Windows + Fluent 2024 R2 + PyFluent 0.42/0.43 + Fluent MCP 0.8.0。  
-> 相关：[我犯过的错·总表](00-我犯过的错-完整总结-ALL-MISTAKES.md)、[配置 Fluent MCP](../automation/02-配置FluentMCP-fluent-mcp-setup.md)、[PyFluent 操作手册](../automation/03-PyFluent操作手册-pyfluent-playbook.md)、故障卡 ENV、AUTO 系列。
+> 相关：[踩坑全记录·总表](00-踩坑全记录-完整总结-ALL-MISTAKES.md)、[配置 Fluent MCP](../automation/02-配置FluentMCP-fluent-mcp-setup.md)、[PyFluent 操作手册](../automation/03-PyFluent操作手册-pyfluent-playbook.md)、故障卡 ENV、AUTO 系列。
 
 ## 1. Fluent.exe 的 RUNASADMIN 标记 → WinError 740
 

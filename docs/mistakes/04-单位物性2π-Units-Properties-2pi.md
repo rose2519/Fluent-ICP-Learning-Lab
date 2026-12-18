@@ -1,7 +1,7 @@
 # 单位、物性与 2π：最常见的“数不对”源头（Units, Properties & 2π）
 
 > 适用：Fluent 2D 轴对称，UDF 与原生报告混用。  
-> 相关：[我犯过的错·总表](00-我犯过的错-完整总结-ALL-MISTAKES.md)、[30 kW 功率没进温度](01-30kW功率没进温度-Power-vs-Temperature.md)、故障卡 BND-01、BND-02、BND-04、UDF-08。
+> 相关：[踩坑全记录·总表](00-踩坑全记录-完整总结-ALL-MISTAKES.md)、[30 kW 功率没进温度](01-30kW功率没进温度-Power-vs-Temperature.md)、故障卡 BND-01、BND-02、BND-04、UDF-08。
 
 ## 1. 流量单位：g/s 写成了 kg/s（差 1000 倍）
 

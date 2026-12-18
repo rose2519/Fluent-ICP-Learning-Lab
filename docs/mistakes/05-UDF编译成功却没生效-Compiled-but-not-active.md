@@ -1,7 +1,7 @@
 # UDF 编译成功，为什么没生效？（Compiled ≠ Loaded ≠ Hooked ≠ Fresh DLL）
 
 > 适用：Windows + Fluent 2024 R2 + MSVC；所有 `DEFINE_SOURCE` / `DEFINE_ADJUST` 场景。  
-> 相关：[我犯过的错·总表](00-我犯过的错-完整总结-ALL-MISTAKES.md)、故障卡 ENV-04、ENV-05、ENV-06、UDF-05、UDF-06、UDF-09 至 UDF-12。
+> 相关：[踩坑全记录·总表](00-踩坑全记录-完整总结-ALL-MISTAKES.md)、故障卡 ENV-04、ENV-05、ENV-06、UDF-05、UDF-06、UDF-09 至 UDF-12。
 
 ## 一张排查链：编译 → 加载 → 挂接 → 新库 → 生效
 
@@ -60,6 +60,7 @@ Build 成功只是生成库；没 Load，下拉列表里不会出现函数。改
 
 - **UDS 数量/UDM 编号**：UDS 没开够或 UDM 编号错一行会静默算错。建议在任何物理计算前加启动自检：`if (n_uds < 2) Internal_Error(...)`、`if (n_udm < 21) Internal_Error(...)`；UDM 用 `enum` 代替裸数字（外部评审建议，属于防呆，不改变物理）。
 - **UDS 输运开关**：v1.3.0 用两条 UDS 存 A 实部/虚部，两个 UDS 输运方程必须关闭；否则 Fluent 用自己的输运方程覆盖存进去的相量，功率看似正常但场不对。
+- **首迭代 `C_UDSI_G` 野指针（SIGSEGV）**：第一次进 `DEFINE_ADJUST` 时 UDS 梯度存储还没分配，直接 `C_UDSI_G(c,t,i)` 会解引用野指针，Fluent 在 `Flow_Iterate → solver_update` 崩溃，`.trn` 里却没有编译错误。用 `sv = SV_UDSI_G(uds); if (!SV_ALLOCATED_P(t, sv)) return 0;` 守卫（v1.3.0 的 `safe_udsg()`），等分配后再用 `C_STORAGE_R_NV` 取梯度。详见教程 Part 4 第 6 节。
 - **`begin_c_loop` vs `begin_c_loop_int`**：并行时 `begin_c_loop` 会遍历 ghost 单元，配合 `PRF_GRSUM1` 会重复计入分区边界；统计积分用 `begin_c_loop_int`。单进程也照规范写。
 - **host 进程**：`#if !RP_HOST` 包住计算与写文件；host 不做网格循环。跨分区求和用 `PRF_GRSUM1`，再广播给 host 打印。
 - **日志实时性**：常驻 `FILE*` 句柄不 flush，tail 会滞后；项目每步 `fopen → fprintf → fclose`，保证 `Get-Content -Wait` / `tail -f` 能看到实时行。

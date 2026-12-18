@@ -1,7 +1,7 @@
 # Chamber15 物性红灯与文献误读：为什么“看起来收敛”不等于“物理对”（Property Red Flags & Paper Misreading）
 
 > 适用：带后腔体 90 kW 单温空气 ICP（10 kPa、1.8/2.0 g/s、1.76 MHz），2026-12 研究记录。  
-> 相关：[我犯过的错·总表](00-我犯过的错-完整总结-ALL-MISTAKES.md)、[单位、物性与 2π](04-单位物性2π-Units-Properties-2pi.md)、[案例证据表](../案例证据表-case-evidence.md)、[参考资料](../参考资料-references.md)。
+> 相关：[踩坑全记录·总表](00-踩坑全记录-完整总结-ALL-MISTAKES.md)、[单位、物性与 2π](04-单位物性2π-Units-Properties-2pi.md)、[案例证据表](../案例证据表-case-evidence.md)、[参考资料](../参考资料-references.md)。
 
 ## 1. 把不同物理量当成同一个“峰”
 

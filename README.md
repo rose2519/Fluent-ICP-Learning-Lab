@@ -13,9 +13,9 @@
 | 我想…… | 去这里 |
 |---|---|
 | **从零开始一步步做**（只看一个文档就够） | **[从零开始：2D 轴对称 ICP 仿真完整教程（Step-by-Step）](docs/tutorials/从零开始-2D轴对称ICP仿真-完整教程-StepByStep.md)**：Part 1 几何与网格 → Part 2 边界与求解 → Part 3 首跑验收 → Part 4 教学 UDF → Part 5 ICP 参考工况与 Agent 接管 |
-| 看看我踩过哪些坑、为什么会踩 | **[我犯过的错·完整总结（ALL-MISTAKES）](docs/mistakes/00-我犯过的错-完整总结-ALL-MISTAKES.md)** |
+| 看看我踩过哪些坑、为什么会踩 | **[踩坑全记录·完整总结（ALL-MISTAKES）](docs/mistakes/00-踩坑全记录-完整总结-ALL-MISTAKES.md)** |
 | 按症状查故障卡（“功率到了温度不涨”“电流一直降”） | [故障手册总索引（Troubleshooting Index）](docs/troubleshooting/INDEX-故障手册总索引.md) |
-| 深入单个问题：现象—原因—解决 | [专题复盘目录](docs/mistakes/00-我犯过的错-完整总结-ALL-MISTAKES.md#专题文档)：功率没进温度、电流缓降与多稳态、周期性熄火与缩放补丁、单位物性 2π、UDF 没生效、物性红灯与文献误读、自动化环境 |
+| 深入单个问题：现象—原因—解决 | [专题复盘目录](docs/mistakes/00-踩坑全记录-完整总结-ALL-MISTAKES.md#专题文档)：功率没进温度、电流缓降与多稳态、周期性熄火与缩放补丁、单位物性 2π、UDF 没生效、物性红灯与文献误读、自动化环境 |
 | 看懂主 UDF 的数据流与逐函数含义 | [项目 UDF 逐函数讲解](docs/udf/02-项目UDF逐函数讲解-project-walkthrough.md) |
 | 用 Agent / MCP / PyFluent 接管会话 | [配置 Fluent MCP](docs/automation/02-配置FluentMCP-fluent-mcp-setup.md) · [PyFluent 操作手册](docs/automation/03-PyFluent操作手册-pyfluent-playbook.md) |
 | 让 Agent 按固定流程核验算例 / 查坑 | **[Fluent-ICP-Skills → fluent-icp-workbench](https://github.com/rose2519/Fluent-ICP-Skills/tree/main/fluent-icp-workbench)** |
@@ -74,7 +74,7 @@ README.md
 docs/tutorials/
   从零开始-2D轴对称ICP仿真-完整教程-StepByStep.md   ← 新手唯一主线（Part 1–5）
 docs/mistakes/
-  00-我犯过的错-完整总结-ALL-MISTAKES.md             ← 全部踩坑总表
+  00-踩坑全记录-完整总结-ALL-MISTAKES.md             ← 全部踩坑总表
   01–07 专题复盘（问题—原因—解决—验证）
 docs/udf/                 UDF 宏、逐函数讲解、编译加载、单位与轴对称
 docs/troubleshooting/     故障手册总索引 + 六类证据卡（65 张）

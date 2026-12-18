@@ -1,7 +1,7 @@
 # 周期性熄火：是物理熄火还是保护逻辑/数值缩放造成的？（Periodic Flameout & Field-Scaling Patch）
 
 > 适用：E19 / B07 系列 30 kW 闭环，Fluent 2024 R2，SIMPLE/Coupled。  
-> 相关：[我犯过的错·总表](00-我犯过的错-完整总结-ALL-MISTAKES.md)、[电流缓降与多稳态](02-电流一直降与多稳态-Current-Drift-and-Multistability.md)、[案例证据表](../案例证据表-case-evidence.md)。
+> 相关：[踩坑全记录·总表](00-踩坑全记录-完整总结-ALL-MISTAKES.md)、[电流缓降与多稳态](02-电流一直降与多稳态-Current-Drift-and-Multistability.md)、[案例证据表](../案例证据表-case-evidence.md)。
 
 ## 现象
 

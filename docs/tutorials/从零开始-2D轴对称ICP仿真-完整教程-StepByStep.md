@@ -18,7 +18,7 @@
 1. **一次只改一个变量**，并且另存新的 case/data 文件名；不要在同一份 case 上改一堆参数后猜是谁的影响。
 2. **“改了”不算数，“读回”才算数**：边界、材料、源项、求解器设置改完都重新打开面板或读回设置确认。
 3. **功率/流量/温度必须交叉核对**：目标值 ≠ 实际施加值；净流量平衡 ≠ 没有回流；残差下降 ≠ 验收通过。
-4. **卡住了先查症状**：[故障手册总索引](../troubleshooting/INDEX-故障手册总索引.md)；想先看别人踩过什么坑：[我犯过的错·完整总结](../mistakes/00-我犯过的错-完整总结-ALL-MISTAKES.md)。
+4. **卡住了先查症状**：[故障手册总索引](../troubleshooting/INDEX-故障手册总索引.md)；想先看别人踩过什么坑：[踩坑全记录·完整总结](../mistakes/00-踩坑全记录-完整总结-ALL-MISTAKES.md)。
 
 ---
 
@@ -446,7 +446,35 @@ DEFINE_ADJUST(lesson_integrate_power, d)
 
 这个监控与主 UDF 的 `monitor90()` 是同一个思想：每步把原始热源（P7）、实际施加源（P20）、独立体积分都写出来，互相核对（CONV-06）。
 
-### 6. 自己改参数
+### 6. 必知坑：首迭代读 `C_UDSI_G` 会野指针（SIGSEGV）
+
+本例的常量热源和上面的监控都不读 UDS 梯度，所以不会遇到；但 Part 5 的 ICP 主 UDF 会在 `DEFINE_ADJUST` 里读 `C_UDSI_G(c,t,i)`，这里有一个**一跑就崩**的坑：
+
+- **现象**：Fluent 刚点迭代/刚开始计算就闪退或进程崩溃（Windows 弹 `SIGSEGV`/异常退出），`.trn` 里没有像样的 C 编译错误，调用栈停在 `Flow_Iterate → solver_update`。很容易误以为是网格、UDF 编译或内存不够。
+- **原因**：第一次进入 `DEFINE_ADJUST` 时，Fluent 还没有为 UDS 梯度分配求解器存储；此时 `C_UDSI_G(c,t,i)` 宏取到的是**未分配/野指针**，一解引用就崩。用 `if (ptr != NULL)` 或 `printf` 试探也救不了，因为问题发生在宏取存储那一步。
+- **正确做法**：先用 `SV_UDSI_G(uds)` 拿到存储变量，再用 `SV_ALLOCATED_P(t, sv)` 判断该线程上是否已分配；未分配就返回 0，已分配再通过 `C_STORAGE_R_NV(c,t,sv)` 取梯度。v1.3.0 主 UDF 的 `safe_udsg()` 就是这样写的：
+
+```c
+static real safe_udsg(cell_t c, Thread *t, int uds, int dir)
+{
+#if !RP_HOST
+    Svar sv;
+    real *g;
+    if (t == NULL) return 0.0;
+    sv = SV_UDSI_G(uds);
+    if (!SV_ALLOCATED_P(t, sv)) return 0.0;          /* 首迭代未分配：安全返回 0 */
+    g = (real *)C_STORAGE_R_NV(c, t, sv);
+    return (g != NULL) ? g[dir] : 0.0;
+#else
+    return 0.0;
+#endif
+}
+```
+
+- **为什么首迭代返回 0 可以接受**：`DEFINE_ADJUST` 在每个迭代步开始前调用；首步梯度还没算出来，本来就没有物理意义，先跳过/返回 0，等 Fluent 分配并算出梯度后自然取到真实值。**不要**直接写 `C_UDSI_G(c,t,i)`，也不要用“先跳过第一次”的临时补丁替代 `SV_ALLOCATED_P` 守卫——多 UDS、并行分区、重启等情况下分配时机可能不同。
+- **验证**：挂上带 `safe_udsg()` 的 UDF 后，从 300 K 冷初始化短跑 2–5 步不崩溃、`.trn` 正常继续；再加日志确认后续步梯度已非零且数值合理。与普通 `dS[eqn]` 未初始化（只影响收敛/发散，不一定立刻崩）是两类不同的问题，排查时不要混为一谈。
+
+### 7. 自己改参数
 
 1. 把 `HEAT_PER_VOLUME` 改成 **397887.358**（总功率 100 W），重新 Build → Load → 重挂（**重新读回 Source Terms 面板**）→ 重跑。预期出口质量平均 ≈ 300 + 100/(0.100643) ≈ **1293.6 K**，`lesson_power.csv` 显示 ≈ 100 W。
 2. 或者保持 50 W，把入口流量改成 2×10⁻⁴ kg/s。预期出口 ≈ **548.4 K**（ΔT 减半）。
