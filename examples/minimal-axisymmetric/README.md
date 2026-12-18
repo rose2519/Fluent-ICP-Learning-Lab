@@ -30,7 +30,7 @@ minimal-axisymmetric/
 | `outlet` | x=0.200，y∈[0,0.020] | pressure-outlet |
 | `axis` | y=0，x∈[0,0.200] | axis |
 
-结构化四边形网格：x 向 100 等分（Δx=2 mm，可选入口偏置），y 向 40 等分（Δy=0.5 mm，可选壁面偏置），约 4,000 单元。详细步骤见 [第 1 课](../../docs/tutorials/01-geometry-and-mesh.md)。
+结构化四边形网格：x 向 100 等分（Δx=2 mm，可选入口偏置），y 向 40 等分（Δy=0.5 mm，可选壁面偏置），约 4,000 单元。详细步骤见 [Part 1](../../docs/tutorials/从零开始-2D轴对称ICP仿真-完整教程-StepByStep.md)。
 
 ## 边界与求解一览
 
@@ -46,7 +46,7 @@ minimal-axisymmetric/
 | 初始化 | Standard，from inlet，300 K |
 | 监视 | 残差；`mdot_in`、`mdot_out`、`T_out_bulk`、`q_wall`；写入 Report File |
 
-全部菜单路径与“为什么”见 [第 2 课](../../docs/tutorials/02-boundary-and-solver.md)。
+全部菜单路径与“为什么”见 [Part 2](../../docs/tutorials/从零开始-2D轴对称ICP仿真-完整教程-StepByStep.md)。
 
 ## 解析期望值（基线无热源，绝热壁）
 
@@ -86,4 +86,4 @@ python scripts/energy_balance.py --mdot-in 1e-4 --T-in 300 --mdot-out 1e-4 --T-o
 - 实际单元数、正交质量、从 SpaceClaim 到 Fluent 读入是否遇到 Named Selection 或单位问题；
 - 500 步实际残差、`T_out_bulk`、`q_wall`、压降；
 - 挂 UDF 后 `.trn` 的函数清单与 `lesson_power.csv` 前几行；
-- 如与上面的期望不符，按 [故障手册索引](../../docs/troubleshooting/INDEX.md) 排查并反馈。
+- 如与上面的期望不符，按 [故障手册索引](../../docs/troubleshooting/INDEX-故障手册总索引.md) 排查并反馈。

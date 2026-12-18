@@ -7,7 +7,7 @@
 - **范围（实机核对）**：本项目写作时本机安装 `ansys-fluent-mcp 0.8.0`（Python 3.13 独立环境，Apache-2.0 头，`python -m ansys.fluent.mcp --transport stdio`），同环境 `ansys-fluent-core 0.43.0`；主 Python 环境 PyFluent 0.43.1。原报告记录：2026-12 上旬的 v1.1 认为“FluentMCP 未安装”，全部用 PyFluent 等价实现；之后 Codex 通过本地 stdio 接入 0.8.0，对 B01 返回已连接、已初始化、稳态。
 - **它有什么**：源码静态列出默认工具 `session_status`、`connect`、`disconnect`、`list_named_objects`、`find_named_object`、`select_named_objects`、`find_api`、`get_state`、`get_targeted_context`、`get_help`、`solver_status`、`run_code`、`validate_code`、`screenshot`、`summarize_setup`、`simulation_report`。后端就是 PyFluent：`run_code` 实际在 PyFluent 会话里执行 Python。
 - **缺口**：没有“每个面板一个专用工具”的大而全接口；查某个具体设置靠 `get_state` / `list_named_objects` / `find_api` / `run_code`。查不到时用 PyFluent、TUI journal 或 GUI 替代，并在报告里写明“这是 PyFluent/journal 验证，不是 MCP 验证”。
-- **修复/用法**：见 [MCP 配置](../automation/02-fluent-mcp-setup.md)；先 `session_status` → `connect` → `solver_status` → `list_named_objects` → `get_state`。
+- **修复/用法**：见 [MCP 配置](../automation/02-配置FluentMCP-fluent-mcp-setup.md)；先 `session_status` → `connect` → `solver_status` → `list_named_objects` → `get_state`。
 - **仍未知**：不同 MCP 客户端对工具名/参数的包装可能不同；0.8.0 之后版本的工具面会变。
 
 <a id="auto-02"></a>
@@ -17,7 +17,7 @@
 - **范围**：MCP 0.8.0 / PyFluent 0.43.x / Fluent 2024 R2。
 - **最快检查**：`session_status`、`solver_status`；看会话的工作目录、读入的 case 名、维度（2D/3D）；必要时用 run_code 查 `solver.dimension` 或读回的网格信息。
 - **根因**：Fluent 的 Meshing 与 Solver 是不同产品/模式；2D/3D 在启动时决定；“连上了一个 Fluent”不等于“连到了你以为的那个算例”。
-- **修复**：要接管正在跑的会话，用已有 `server-info` 文件/端口连接，不要新起；要新起就在全新 ASCII 目录按 `2ddp -g -driver null -sifile=... -nm` 方式启动（见 [PyFluent 指南](../automation/03-pyfluent-playbook.md) 与 ENV-03）；一个算例只用一个计算进程。
+- **修复**：要接管正在跑的会话，用已有 `server-info` 文件/端口连接，不要新起；要新起就在全新 ASCII 目录按 `2ddp -g -driver null -sifile=... -nm` 方式启动（见 [PyFluent 指南](../automation/03-PyFluent操作手册-pyfluent-playbook.md) 与 ENV-03）；一个算例只用一个计算进程。
 - **验证**：读回的 case 名/目录/维度/单元数与目标完全一致。
 - **仍未知**：MCP `connect` 在你们客户端里是 launch 还是 attach，取决于其参数与后端，首次使用请用 `session_status` 读回确认。
 
@@ -25,7 +25,7 @@
 ### AUTO-03 MCP 配置模板、占位符与不能提交的文件
 - **关键词**：`config.toml`、`mcp_servers`、`AWP_ROOT242`、`PYFLUENT_FLUENT_ROOT`、`serverinfo`、`server-info`、API key
 - **症状**：照搬别人配置路径全错；或把含本机用户名/许可证信息的配置提交到了仓库。
-- **范围（实机形状）**：Codex 的 `config.toml` 里有 `[mcp_servers.ansys-fluent]`，`command = "<MCP_PYTHON>"`，`args = ["-I","-B","-X","utf8","-m","ansys.fluent.mcp","--transport","stdio"]`，`env` 里设 `AWP_ROOT`、`AWP_ROOT242`、`PYFLUENT_FLUENT_ROOT`、`FLUIDS_MCP_HOST_CONTRACT=1`、`FLUIDS_MCP_LOG_LEVEL=INFO`、`FASTMCP_*`。模板见 [docs/automation/02-fluent-mcp-setup.md](../automation/02-fluent-mcp-setup.md)。
+- **范围（实机形状）**：Codex 的 `config.toml` 里有 `[mcp_servers.ansys-fluent]`，`command = "<MCP_PYTHON>"`，`args = ["-I","-B","-X","utf8","-m","ansys.fluent.mcp","--transport","stdio"]`，`env` 里设 `AWP_ROOT`、`AWP_ROOT242`、`PYFLUENT_FLUENT_ROOT`、`FLUIDS_MCP_HOST_CONTRACT=1`、`FLUIDS_MCP_LOG_LEVEL=INFO`、`FASTMCP_*`。模板见 [docs/automation/02-配置FluentMCP-fluent-mcp-setup.md](../automation/02-配置FluentMCP-fluent-mcp-setup.md)。
 - **根因（经验）**：配置含本机绝对路径与私密环境；`server-info`/`serverinfo` 文件含会话连接信息，等于临时凭证。
 - **修复**：仓库里只用 `<PLACEHOLDER>`；真实配置放用户目录不入库；`.gitignore` 排除 `server-info*`、`serverinfo*`、`*.lic`、`*.key`、`.env*`。
 - **验证**：`python scripts/check_repo.py` 扫描无绝对路径/敏感文件名。
@@ -114,7 +114,7 @@
 ### AUTO-10 Agent 接管一个算例的最小流程（只读 → 读回 → 短跑 → 导出 → 核对）
 - **关键词**：接管、只读、工作副本、短跑、导出 CSV、证据标签、FluentMCP vs PyFluent
 - **症状**：Agent 一上来就改参数/长跑，出事才发现初场不对或源项为 0。
-- **范围**：本仓库教程第 5 课、原项目交接文档与 Chamber15 实践（每组独立目录、5000 步、配对审计）。
+- **范围**：本仓库教程Part 5、原项目交接文档与 Chamber15 实践（每组独立目录、5000 步、配对审计）。
 - **最快检查**：按下面清单逐条打勾，缺哪条补哪条。
 - **流程**：
   1. 认会话：`session_status` / `solver_status`，确认 2D/3D、Solver/Meshing、工作目录、已加载 case。

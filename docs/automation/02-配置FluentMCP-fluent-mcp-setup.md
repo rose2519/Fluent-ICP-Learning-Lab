@@ -4,7 +4,7 @@
 
 ## 1. 它是什么
 
-`ansys-fluent-mcp` 是一个通过 MCP 协议暴露 Fluent 会话能力的服务：后端用 PyFluent 连接 Fluent Solver；它提供会话状态、对象枚举、设置读取、执行代码、截图、摘要等工具（见 [AUTO-01](../troubleshooting/mcp-git.md#auto-01)）。MCP 服务本身**不是** Fluent 许可证或求解器。
+`ansys-fluent-mcp` 是一个通过 MCP 协议暴露 Fluent 会话能力的服务：后端用 PyFluent 连接 Fluent Solver；它提供会话状态、对象枚举、设置读取、执行代码、截图、摘要等工具（见 [AUTO-01](../troubleshooting/AUTO-自动化与Git-mcp-git.md#auto-01)）。MCP 服务本身**不是** Fluent 许可证或求解器。
 
 ## 2. 安装与确认版本
 
@@ -93,4 +93,4 @@ FLUIDS_MCP_LOG_LEVEL = "INFO"
 | “连接被拒 / ALLOW_REMOTE_HOST_NOT_PROVIDED” | ENV-03：用 `connect_to_fluent(... allow_remote_host=True, insecure_mode=True)` 两步法或改启动方式 |
 | 想看某个报告定义的值但 MCP 没有专用工具 | `get_state` / `run_code` 读 `solution.report_definitions`、`monitor.report_files`（AUTO-05） |
 
-下一篇：[PyFluent 实战手册（不用 MCP 也能做完同样的事）](03-pyfluent-playbook.md)
+下一篇：[PyFluent 实战手册（不用 MCP 也能做完同样的事）](03-PyFluent操作手册-pyfluent-playbook.md)

@@ -88,7 +88,7 @@
 | UDM20 `USED` | 实际施加热源 q_use（W/m³），能量源项返回它 | `monitor90` → 日志 `P20_W` |
 | UDM21–22 | 预留未用 | — |
 
-完整推导与量纲核对见 [单位与轴对称](04-units-and-axisymmetric.md)。
+完整推导与量纲核对见 [单位与轴对称](04-单位与轴对称-units-axisymmetric.md)。
 
 ## 6. 怎么核对它真的在按预期工作
 
@@ -98,4 +98,4 @@
 4. **读步数与迭代号**：CSV 的 `step` 是 UDF 自己的计数，`iter` 是 Fluent 全局迭代；重启后 `step` 从 1 重计而 `iter` 沿用（CONV-04）。
 5. **看保护**：日志出现 `[C90] STOP …` 立即停算保留现场；不要用“还能继续出图”当作没停。
 
-继续读：[Windows 编译与加载](03-compile-load-windows.md)、[单位与轴对称](04-units-and-axisymmetric.md)。
+继续读：[Windows 编译与加载](03-Windows编译与加载-compile-load.md)、[单位与轴对称](04-单位与轴对称-units-axisymmetric.md)。

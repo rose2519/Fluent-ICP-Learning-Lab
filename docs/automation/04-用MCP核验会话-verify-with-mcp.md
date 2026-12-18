@@ -1,6 +1,6 @@
 # 用 Agent（MCP / PyFluent）核验一个 ICP 算例：验收清单
 
-> 对应教程第 5 课“实验 C：演示 Agent 接管一个小任务”。下面每项都给出：要确认什么、在哪读、合格标准、缺接口时怎么办。全部检查**先只读**，再动副本。
+> 对应教程Part 5“实验 C：演示 Agent 接管一个小任务”。下面每项都给出：要确认什么、在哪读、合格标准、缺接口时怎么办。全部检查**先只读**，再动副本。
 
 ## 0. 先标明你用的是哪条通道
 
@@ -27,7 +27,7 @@
 |---|---|---|
 | Cell Zone Conditions（3 区类型与源项） | `[MCP]` `get_state`（`setup.cell_zone_conditions`）；`[MCP]` `list_named_objects` | zone 10/11 固体；zone 12 流体；流体能量源 `energy_Joule`、动量源 `z_potential_Vector`/`r_potential_Vector` |
 | UDS 数量与输运开关 | `[MCP]` `get_state` / `[PyFluent]` settings；`[GUI]` Models → User-Defined → Scalars | 2 条 UDS 存在，**输运关闭**；6 个旧 `source_uds*` 返回 0 |
-| UDM 数量 | 同上 | ≥23；下标含义见 [UDF 映射](../udf/02-project-udf-walkthrough.md) |
+| UDM 数量 | 同上 | ≥23；下标含义见 [UDF 映射](../udf/02-项目UDF逐函数讲解-project-walkthrough.md) |
 | 边界：入口/出口/壁/轴 | `[MCP]` `list_named_objects` / `get_state` | 入口质量流量**回读** 0.0018 kg/s、300 K；出口压力 10000 Pa（操作压力 0）；出口回流温度 300 K；zone 13 轴线 |
 | 材料 | `[PyFluent]` `setup.materials` | 空气表挂的是 `air_*` 系列钩子；注意原表物性疑点（CONV-08） |
 | 求解设置 | `[PyFluent]` `solution` 子树 | 稳态、压力基、Axisymmetric（带旋流选项）、Coupled、能量欠松弛 0.5、二阶迎风（动量/温度）、一阶迎风（k/ε）、残差监控开 |
@@ -76,4 +76,4 @@
 - 每条结论后写 `[MCP]` / `[PyFluent]` / `[GUI/journal]` 和读取时间点（哪一步快照）。
 - 区分“日志读数”“控制器读数”“原生报告”“独立审计”。
 - 没验证的写“未验证/待核实”；不要把“MCP 调用成功”写成“算例已验收”。
-- 已知 MCP 局限：无专用面板工具、输出可能混入迭代文本（AUTO-08）、不同客户端工具名不同。发现缺口请在 PR 中记录到 [AUTO-01](../troubleshooting/mcp-git.md#auto-01)。
+- 已知 MCP 局限：无专用面板工具、输出可能混入迭代文本（AUTO-08）、不同客户端工具名不同。发现缺口请在 PR 中记录到 [AUTO-01](../troubleshooting/AUTO-自动化与Git-mcp-git.md#auto-01)。

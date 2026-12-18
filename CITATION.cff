@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "如果这些教程或脚本帮到了你，请引用本仓库。"
 title: "Fluent-ICP-Learning-Lab：Fluent 2024 R2 轴对称 ICP 教程与故障手册"
 type: software
-version: 0.2.0
+version: 0.3.0
 date-released: "2026-12-19"
 license: MIT
 authors:

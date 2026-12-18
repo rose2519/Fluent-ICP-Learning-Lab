@@ -53,4 +53,4 @@
 | 启动方式 | `python -m ansys.fluent.mcp --transport stdio` |
 | 连接信息 | `server-info` / `serverinfo.txt` 文件或 ip:port —— **不要提交到仓库** |
 
-配置步骤见 [Fluent MCP 安装与配置](02-fluent-mcp-setup.md)，不用 MCP 的脚本方式见 [PyFluent 实战手册](03-pyfluent-playbook.md)。
+配置步骤见 [Fluent MCP 安装与配置](02-配置FluentMCP-fluent-mcp-setup.md)，不用 MCP 的脚本方式见 [PyFluent 实战手册](03-PyFluent操作手册-pyfluent-playbook.md)。

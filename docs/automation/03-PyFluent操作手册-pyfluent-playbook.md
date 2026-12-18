@@ -1,6 +1,6 @@
 # PyFluent 实战手册（不用 MCP 也能做完同样的事）
 
-> 版本：PyFluent `ansys-fluent-core` 0.43.x，Fluent 2024 R2，Windows。下面示例的写法来自项目实机脚本与 [PITFALLS 记录](../troubleshooting/INDEX.md)，但**本仓库没有在全新会话里逐条重跑**；`scripts/pyfluent_readback_template.py` 只做了语法检查。首次使用请先只读、再修改。
+> 版本：PyFluent `ansys-fluent-core` 0.43.x，Fluent 2024 R2，Windows。下面示例的写法来自项目实机脚本与 [PITFALLS 记录](../troubleshooting/INDEX-故障手册总索引.md)，但**本仓库没有在全新会话里逐条重跑**；`scripts/pyfluent_readback_template.py` 只做了语法检查。首次使用请先只读、再修改。
 
 ## 1. 两种会话关系
 
@@ -80,7 +80,7 @@ print(solver.settings.solution.monitors.residual.get_state())
 
 ## 4. 演示“修改一项 → 读回 → 跑一小段 → 导出 → 核对”
 
-以第 2 课最小算例为例，只改出口表压（示例，不是让你在正在跑的研究算例上练）：
+以Part 2最小算例为例，只改出口表压（示例，不是让你在正在跑的研究算例上练）：
 
 ```python
 import ansys.fluent.core as pyfluent
@@ -123,6 +123,6 @@ solver.settings.solution.run_calculation.iterate(iter_count=20)
 - Report Definitions 在 `solution.report_definitions`；Report File 在 `solution.monitor.report_files`；`calculation_activity` 下没有 autosave，用 TUI（AUTO-06）。
 - 顶层 `file` 已 deprecated。
 - 一个算例一个进程；只控制自己启动的会话（AUTO-04）。
-- 已知路径地图见 [AUTO-05](../troubleshooting/mcp-git.md#auto-05)。
+- 已知路径地图见 [AUTO-05](../troubleshooting/AUTO-自动化与Git-mcp-git.md#auto-05)。
 
-下一篇：[用 MCP/PyFluent 核验 ICP 算例的验收清单](04-verify-with-mcp.md)。
+下一篇：[用 MCP/PyFluent 核验 ICP 算例的验收清单](04-用MCP核验会话-verify-with-mcp.md)。

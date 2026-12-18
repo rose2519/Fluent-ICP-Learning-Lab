@@ -10,7 +10,7 @@ Checks
   3. No absolute local paths or obvious personal/secret strings in tracked-style text files.
   4. Relative Markdown links resolve to existing files and anchors.
   5. Card IDs (ENV/GEO/BND/UDF/CONV/AUTO-NN) referenced in docs exist as anchors, and every card
-     is present in docs/troubleshooting/INDEX.md.
+     is present in docs/troubleshooting/INDEX-故障手册总索引.md.
 
 Exit code 0 = all pass, 1 = at least one error.
 """
@@ -29,25 +29,29 @@ FORBIDDEN_NAMES = {"server-info", "serverinfo.txt", "server_info.txt"}
 REQUIRED = [
     "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md", "CHANGELOG.md",
     "CITATION.cff", ".gitignore",
-    "docs/tutorials/01-geometry-and-mesh.md",
-    "docs/tutorials/02-boundary-and-solver.md",
-    "docs/tutorials/03-first-run-check.md",
-    "docs/tutorials/04-udf-source-term.md",
-    "docs/tutorials/05-icp-reference-case.md",
-    "docs/udf/01-macros.md", "docs/udf/02-project-udf-walkthrough.md",
-    "docs/udf/03-compile-load-windows.md", "docs/udf/04-units-and-axisymmetric.md",
-    "docs/troubleshooting/INDEX.md",
-    "docs/troubleshooting/environment-compile.md",
-    "docs/troubleshooting/geometry-mesh.md",
-    "docs/troubleshooting/boundary-units.md",
-    "docs/troubleshooting/udf.md",
-    "docs/troubleshooting/convergence-physics.md",
-    "docs/troubleshooting/mcp-git.md",
-    "docs/automation/01-mcp-vs-pyfluent.md",
-    "docs/automation/02-fluent-mcp-setup.md",
-    "docs/automation/03-pyfluent-playbook.md",
-    "docs/automation/04-verify-with-mcp.md",
-    "docs/case-evidence.md", "docs/references.md",
+    "docs/tutorials/从零开始-2D轴对称ICP仿真-完整教程-StepByStep.md",
+    "docs/mistakes/00-我犯过的错-完整总结-ALL-MISTAKES.md",
+    "docs/mistakes/01-30kW功率没进温度-Power-vs-Temperature.md",
+    "docs/mistakes/02-电流一直降与多稳态-Current-Drift-and-Multistability.md",
+    "docs/mistakes/03-周期性熄火与全场缩放补丁-Periodic-Flameout-and-Field-Scaling.md",
+    "docs/mistakes/04-单位物性2π-Units-Properties-2pi.md",
+    "docs/mistakes/05-UDF编译成功却没生效-Compiled-but-not-active.md",
+    "docs/mistakes/06-Chamber15物性红灯与文献误读-Property-Red-Flags.md",
+    "docs/mistakes/07-自动化环境与文件管理-Automation-and-File-Hygiene.md",
+    "docs/udf/01-宏与钩子-UDF-macros.md", "docs/udf/02-项目UDF逐函数讲解-project-walkthrough.md",
+    "docs/udf/03-Windows编译与加载-compile-load.md", "docs/udf/04-单位与轴对称-units-axisymmetric.md",
+    "docs/troubleshooting/INDEX-故障手册总索引.md",
+    "docs/troubleshooting/ENV-环境与编译-environment-compile.md",
+    "docs/troubleshooting/GEO-几何与网格-geometry-mesh.md",
+    "docs/troubleshooting/BND-边界与单位-boundary-units.md",
+    "docs/troubleshooting/UDF-编译与钩子-udf.md",
+    "docs/troubleshooting/CONV-收敛与物理-convergence-physics.md",
+    "docs/troubleshooting/AUTO-自动化与Git-mcp-git.md",
+    "docs/automation/01-MCP与PyFluent怎么选-mcp-vs-pyfluent.md",
+    "docs/automation/02-配置FluentMCP-fluent-mcp-setup.md",
+    "docs/automation/03-PyFluent操作手册-pyfluent-playbook.md",
+    "docs/automation/04-用MCP核验会话-verify-with-mcp.md",
+    "docs/案例证据表-case-evidence.md", "docs/参考资料-references.md",
     "examples/minimal-axisymmetric/README.md",
     "examples/minimal-axisymmetric/udf/lesson_source.c",
     "examples/minimal-axisymmetric/udf/lesson_power_monitor.c",
@@ -160,9 +164,10 @@ def main() -> int:
 
     # anchors / card ids
     ts_dir = ROOT / "docs" / "troubleshooting"
+    index_name = "INDEX-故障手册总索引.md"
     defined: dict[str, Path] = {}
     for f in sorted(ts_dir.glob("*.md")):
-        if f.name == "INDEX.md":
+        if f.name == index_name:
             continue
         txt = f.read_text(encoding="utf-8")
         for m in re.finditer(r'<a id="((?:ENV|GEO|BND|UDF|CONV|AUTO)-\d{2})"></a>', txt, flags=re.IGNORECASE):
@@ -170,7 +175,7 @@ def main() -> int:
             if cid in defined:
                 errors.append(f"duplicate card id {cid}: {defined[cid].name} and {f.name}")
             defined[cid] = f
-    index_txt = (ts_dir / "INDEX.md").read_text(encoding="utf-8")
+    index_txt = (ts_dir / index_name).read_text(encoding="utf-8")
     for cid in sorted(defined):
         if f"]({defined[cid].name}#{cid.lower()})" not in index_txt:
             errors.append(f"card {cid} not linked from INDEX.md")
@@ -189,7 +194,7 @@ def main() -> int:
                 else:
                     errors.append(f"{md.relative_to(ROOT)}: reference to undefined card {cid}")
     for md, txt in all_text.items():
-        if md.parent.name == "troubleshooting" and md.name != "INDEX.md":
+        if md.parent.name == "troubleshooting" and md.name != index_name:
             for m in CARD_ID_RE.finditer(txt):
                 cid = m.group(0)
                 if cid not in index_txt:

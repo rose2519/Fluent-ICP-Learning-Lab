@@ -156,7 +156,7 @@ def udf_dataflow_svg() -> str:
     # fix arrow direction for 165,325 -> 165,387 (downwards fine)
     p += [
         f'<text x="{W / 2}" y="578" text-anchor="middle" font-family="{FONT}" font-size="12.5" fill="#475569">'
-        '注：UDM 0–22 完整映射见 docs/udf/02-project-udf-walkthrough.md；图中数字为 v1.3.0 main_udf.c 的行为，非通用要求。</text>',
+        '注：UDM 0–22 完整映射见 docs/udf/02-项目UDF逐函数讲解-project-walkthrough.md；图中数字为 v1.3.0 main_udf.c 的行为，非通用要求。</text>',
         '</svg>',
     ]
     return "\n".join(p) + "\n"

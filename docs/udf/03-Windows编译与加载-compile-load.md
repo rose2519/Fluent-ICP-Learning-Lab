@@ -70,4 +70,4 @@ MSVC 在中文 Windows 上默认按 GBK（CP936）解析源文件：
 | 多进程下功率是单进程的几倍 | ghost 单元重复计数（UDF-09） |
 | 并行时 host 报空指针/崩溃 | 单元循环没包 `#if !RP_HOST`（UDF-10） |
 
-继续读：[单位与轴对称](04-units-and-axisymmetric.md)。
+继续读：[单位与轴对称](04-单位与轴对称-units-axisymmetric.md)。

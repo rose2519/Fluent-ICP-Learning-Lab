@@ -1,6 +1,6 @@
 # ICP 参考工况：C90 / v1.3.0（公开参数与重建指引）
 
-> 对应教程第 5 课。这里**没有**原始 Case/Data、网格或物性表；只有可公开的参数、方程、UDS/UDM 映射、验收数字与公开重建思路。原项目仓库：`ICP-Plasma-Simulation-and-Power-Control-Toolkit`（本仓库不是它的镜像）。
+> 对应教程Part 5。这里**没有**原始 Case/Data、网格或物性表；只有可公开的参数、方程、UDS/UDM 映射、验收数字与公开重建思路。原项目仓库：`ICP-Plasma-Simulation-and-Power-Control-Toolkit`（本仓库不是它的镜像）。
 
 ## 1. 参考基准（原项目 `docs/CURRENT_STATUS.md`，2026-12-18）
 
@@ -29,8 +29,8 @@ A = I_peak A₁,   Eθ = −iωA,   q = ½ σ ω² |A|²,   f = ½ Re(J × B*)
 ```
 
 - UDS0/1 只存 A 实部/虚部，**输运方程关闭**。
-- 23 个 UDM 映射、逐函数解释与保护清单见 [docs/udf/02-project-udf-walkthrough.md](../../docs/udf/02-project-udf-walkthrough.md)。
-- 单位与 2π 见 [docs/udf/04-units-and-axisymmetric.md](../../docs/udf/04-units-and-axisymmetric.md)。
+- 23 个 UDM 映射、逐函数解释与保护清单见 [docs/udf/02-项目UDF逐函数讲解-project-walkthrough.md](../../docs/udf/02-项目UDF逐函数讲解-project-walkthrough.md)。
+- 单位与 2π 见 [docs/udf/04-单位与轴对称-units-axisymmetric.md](../../docs/udf/04-单位与轴对称-units-axisymmetric.md)。
 
 ## 3. 验收数字（C90 交付场，原项目实测）
 
@@ -51,11 +51,11 @@ A = I_peak A₁,   Eθ = −iωA,   q = ½ σ ω² |A|²,   f = ½ Re(J × B*)
 ## 4. 公开重建指引（不虚称复现）
 
 1. **几何与网格**：按上表尺寸在 SpaceClaim 里建 2D 轴对称草图（含后腔体、三匝线圈区域、入口环缝），用 Ansys Meshing 划四边形/多面体混合网格。你可以得到“形状相似”的 128 级网格，但单元数/zone ID 不会与原 128 网格相同——**原 UDF 的硬编码保护（97/3664/8461、x<0.83、r<0.409）会 STOP**，需要按 GEO-02/03 重审后改写保护阈值或做成配置项。
-2. **电磁求解器**：v1.3.0 的 FEM（220×96、x∈[−0.12,0.96] m、r∈[0,0.48] m、轴与远边 A=0）可以照 [逐函数讲解](../../docs/udf/02-project-udf-walkthrough.md) 的思路自己实现；也可先用更简单的“给定 σ 分布做频域 FEM”脚本验证单位与系数（原项目有独立 `same_mesh.py`/`frozen_compare.py` 思路，但不含在本仓库）。
+2. **电磁求解器**：v1.3.0 的 FEM（220×96、x∈[−0.12,0.96] m、r∈[0,0.48] m、轴与远边 A=0）可以照 [逐函数讲解](../../docs/udf/02-项目UDF逐函数讲解-project-walkthrough.md) 的思路自己实现；也可先用更简单的“给定 σ 分布做频域 FEM”脚本验证单位与系数（原项目有独立 `same_mesh.py`/`frozen_compare.py` 思路，但不含在本仓库）。
 3. **物性**：不要复制原 `air_property_0_1atm.c`（来源/许可不明且焓、密度、黏度有疑点）。用 Cantera `airNASA9.yaml` 或 Mutation++ 自行生成并核对；先只修 Cp/H，再修 ρ（T01→D01 的变化说明其影响）。
 4. **热启动**：冷态 300 K 点不着。教学上可先在管中心设一个有限高温种子或加临时辅助热源，并完整记录初值；但不要把数值种子当物理点火成功（CONV-10）。
 5. **先短跑后长跑**：短跑 20 步确认 I≈531 A、P7≈P20≈30,000 W、入口回读 0.0018 kg/s、Tmax 合理；再按 5000 步 + 400 步恒流 + 恢复 + 干净重启做验收。
-6. **文献对齐**：按 [docs/case-evidence.md](../../docs/case-evidence.md) 第 3 节核对工况/站位/温度定义；不要用 2019 的 3.5 mm 热源峰验收 2014 温度峰。
+6. **文献对齐**：按 [docs/案例证据表-case-evidence.md](../../docs/案例证据表-case-evidence.md) 第 3 节核对工况/站位/温度定义；不要用 2019 的 3.5 mm 热源峰验收 2014 温度峰。
 
 ## 5. 原项目里与 C90 相邻的对照（公开结论，不含大文件）
 
@@ -65,4 +65,4 @@ A = I_peak A₁,   Eθ = −iωA,   q = ½ σ ω² |A|²,   f = ½ Re(J × B*)
 - E01/E02（完整 LTE 物性）：E01 长弛豫、E02 续算收敛；Tmax 约 10,596 K。
 - L01–L03 层流失败；C01 冷启动被拒；S01 种子只是数值回到热态。
 
-完整列表与状态见 [docs/case-evidence.md](../../docs/case-evidence.md)。
+完整列表与状态见 [docs/案例证据表-case-evidence.md](../../docs/案例证据表-case-evidence.md)。

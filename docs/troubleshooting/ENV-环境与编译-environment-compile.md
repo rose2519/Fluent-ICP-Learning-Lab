@@ -29,7 +29,7 @@
 - **范围**：PyFluent 0.42 / Fluent 2024 R2（实机）；新版本是否已修需自行验证。
 - **最快检查**：看 `ipconfig` / 主机名解析；看是否报 ALLOW_REMOTE_HOST_NOT_PROVIDED。
 - **根因（实机）**：推断为远程连接白名单参数只存在于 `connect_to_fluent`；`launch_fluent` 不暴露该参数。
-- **修复（两步法，项目实测）**：用 `subprocess.Popen` 自己起 Fluent（`2ddp -g -driver null -sifile=<tmp>/serverinfo.txt -nm ...`），轮询 `serverinfo.txt` 出现后调用 `pyfluent.connect_to_fluent(server_info_file_name=..., allow_remote_host=True, insecure_mode=True, cleanup_on_exit=True)`。配置模板见 [AUTO-03](mcp-git.md#auto-03)。
+- **修复（两步法，项目实测）**：用 `subprocess.Popen` 自己起 Fluent（`2ddp -g -driver null -sifile=<tmp>/serverinfo.txt -nm ...`），轮询 `serverinfo.txt` 出现后调用 `pyfluent.connect_to_fluent(server_info_file_name=..., allow_remote_host=True, insecure_mode=True, cleanup_on_exit=True)`。配置模板见 [AUTO-03](AUTO-自动化与Git-mcp-git.md#auto-03)。
 - **验证**：`solver.scheme.version` / `solver.get_version()` 或列边界成功。
 - **仍未知**：不同操作系统/主机名解析方式下是否同样触发。
 
@@ -138,7 +138,7 @@
 - **最快检查**：`echo $env:PYFLUENT_FLUENT_ROOT`、`echo $env:AWP_ROOT242`；确认路径下存在 `fluent\ntbin\win64\fluent.exe`。
 - **根因（实机）**：MCP/PyFluent 通过环境变量定位 Fluent；路径未设或指向需要提权的那个 `fluent.exe` 会失败（见 ENV-02）。
 - **修复**：在启动 MCP 的环境或 PyFluent 进程环境里设 `PYFLUENT_FLUENT_ROOT=<FLUENT_ROOT>\fluent`，`AWP_ROOT242=<ANSYS_ROOT>`；只放占位符模板，不把真实路径提交到仓库。
-- **验证**：见 [自动化配置](../automation/02-fluent-mcp-setup.md) 的连通检查。
+- **验证**：见 [自动化配置](../automation/02-配置FluentMCP-fluent-mcp-setup.md) 的连通检查。
 - **仍未知**：其他版本（2025 R1 等）变量名是否仍为 242 后缀。
 
 <a id="env-14"></a>

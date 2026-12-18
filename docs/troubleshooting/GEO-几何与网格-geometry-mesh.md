@@ -4,7 +4,7 @@
 ### GEO-01 Named Selection 没进 Fluent，或边界类型不对
 - **关键词**：Named Selection、边界列表、`axis` 变 wall、inlet 缺失、interior
 - **症状**：Fluent 里找不到 `inlet`；或 `axis` 显示为 wall；或入口只有全截面没有环缝。
-- **范围**：SpaceClaim → Ansys Meshing → Fluent 2D 流程（教程第 1 课）；项目里也踩过 zone 类型是 solid / 入口是 velocity-inlet 的裸网格问题（见 GEO-02）。
+- **范围**：SpaceClaim → Ansys Meshing → Fluent 2D 流程（教程Part 1）；项目里也踩过 zone 类型是 solid / 入口是 velocity-inlet 的裸网格问题（见 GEO-02）。
 - **最快检查**：Fluent → Boundary Conditions 列表逐个点类型；SpaceClaim 的 Named Selection 面板看每项元素数是否为 1；Ansys Meshing 导出时是否勾选导出 Named Selections。
 - **根因（项目实机 + 通用）**：裸网格 `128.msh` 的 12 区被标为 solid、15 区是 velocity-inlet，直接拿来算会出错；项目使用已转换成流体和质量入口的配置场。
 - **修复**：在几何里命名并在 Meshing 导出；在 Fluent 里把 `axis` 设成 axis、`wall_hub` 与 `wall` 设成 wall、入口设 mass-flow-inlet。用配置好的 case 而不是裸网格。
@@ -62,6 +62,6 @@
 - **范围**：实机 UDF 保护要求 `ND_ND==2`、`sizeof(real)==8`；2D planar/axisymmetric 的单位深度/整圈差异为通用知识。
 - **最快检查**：General 面板看 2D Space 选项；Console 读网格输出的维度；体积报告对比 πR²L。
 - **根因**：Fluent 2D 会话由 Launcher 的 Dimension 决定；2D Space 的 Planar/Axisymmetric 是 case 设置；axisymmetric 的体积是整圈（UDF 的 `C_VOLUME` 为每弧度，见 UDF-08），planar 按默认单位深度计。
-- **修复**：按第 2 课设成 Axisymmetric（需要旋流时再选 Swirl 并理解其含义）；不要拿 3D 的 Watertight 工作流套 2D；ICP 主线始终 2ddp 单计算进程。
+- **修复**：按Part 2设成 Axisymmetric（需要旋流时再选 Swirl 并理解其含义）；不要拿 3D 的 Watertight 工作流套 2D；ICP 主线始终 2ddp 单计算进程。
 - **验证**：体积/流量数量级与手算一致。
 - **仍未知**：无。

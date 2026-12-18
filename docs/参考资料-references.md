@@ -36,5 +36,5 @@
 ## 4. 阅读顺序建议
 
 1. 先读官方 UDF Manual 的 `DEFINE_SOURCE`、`DEFINE_ADJUST`、并行与编译章节；
-2. 再看本仓库 [教程第 2 课](../docs/tutorials/02-boundary-and-solver.md) 的求解方法表与 [故障卡 CONV-03](../docs/troubleshooting/convergence-physics.md#conv-03)；
-3. 想复现文献对比，先读 [历史证据表](case-evidence.md) 第 3 节，确认工况/站位/温度定义再动手。
+2. 再看本仓库 [教程Part 2](../docs/tutorials/从零开始-2D轴对称ICP仿真-完整教程-StepByStep.md) 的求解方法表与 [故障卡 CONV-03](../docs/troubleshooting/CONV-收敛与物理-convergence-physics.md#conv-03)；
+3. 想复现文献对比，先读 [历史证据表](案例证据表-case-evidence.md) 第 3 节，确认工况/站位/温度定义再动手。

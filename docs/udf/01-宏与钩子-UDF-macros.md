@@ -69,4 +69,4 @@ DEFINE_EXECUTE_AT_END（每次迭代结束）
 
 挂载后的核对：Cell Zone Conditions 的 Source Terms 页面、Function Hooks 面板、以及读 case 时 Console 打印的函数清单三者要对得上（ENV-05）。
 
-继续读：[项目 UDF 逐函数讲解](02-project-udf-walkthrough.md)。
+继续读：[项目 UDF 逐函数讲解](02-项目UDF逐函数讲解-project-walkthrough.md)。

@@ -4,7 +4,7 @@
 This file is a template. It was syntax-checked (python -m py_compile) in this
 repository but NOT executed against a live Fluent 2024 R2 session here; treat
 the exact attribute names as "verify in your PyFluent version" and rely on the
-[MCP]/[PyFluent] readback checklist in docs/automation/04-verify-with-mcp.md.
+[MCP]/[PyFluent] readback checklist in docs/automation/04-用MCP核验会话-verify-with-mcp.md.
 
 Why two-step connect:
     launch_fluent() has failed in this project's Windows environment with
